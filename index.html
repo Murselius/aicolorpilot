@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Color Pilot</title>
+</head>
+<body>
+  <h1>AI Color Pilot</h1>
+
+  <p>
+    Valitse oma kasvokuva tasaisessa päivänvalossa.
+    Saat suuntaa antavan värianalyysin.
+  </p>
+
+  <p>
+    Kuva lähetetään Google Gemini API:lle analysoitavaksi.
+    Sovellus ei tallenna kuvaa. Googlen omat säilytysehdot pätevät.
+  </p>
+
+  <form id="form">
+    <label for="photo">Valitse kuva (enintään 5 Mt):</label>
+    <input
+      type="file"
+      id="photo"
+      accept="image/jpeg,image/png,image/webp"
+      required
+    >
+
+    <!-- yksinkertainen vastuuvapautustapa -->
+    <p>
+      <label>
+        <input type="checkbox" required>
+        Olen täysi-ikäinen ja hyväksyn oman kuvani lähettämisen
+        Googlelle tätä analyysia varten omalla vastuullani.
+      </label>
+    </p>
+
+    <button id="analyze" type="submit">Analysoi kuva</button>
+  </form>
+
+  <p id="result" role="status" style="white-space: pre-wrap;"></p>
+
+  // JavaScript-koodi joka käsittelee lomakkeen lähetyksen ja kuvan analysoinnin
+  <script>
+    const form = document.getElementById("form");
+    const photo = document.getElementById("photo");
+    const button = document.getElementById("analyze");
+    const result = document.getElementById("result");
+
+    // Lomakkeen lähetyksen käsittelijä
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const file = photo.files[0];
+
+      if (!file || file.size > 5 * 1024 * 1024) {
+        result.textContent = "Valitse kuva, jonka koko on enintään 5 Mt.";
+        return;
+      }
+
+      button.disabled = true;
+      photo.disabled = true;
+      result.textContent = "Analysoidaan kuvaa…";
+
+      let bitmap;
+
+      try {
+        // Luodaan pienennetty JPEG ilman alkuperäisiä EXIF-metatietoja.
+        bitmap = await createImageBitmap(file);
+
+        const scale = Math.min(
+          1,
+          1024 / Math.max(bitmap.width, bitmap.height)
+        );
+
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+
+        const context = canvas.getContext("2d");
+        context.fillStyle = "white";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
+        const image = await new Promise((resolve) => {
+          canvas.toBlob(resolve, "image/jpeg", 0.85);
+        });
+
+        canvas.width = canvas.height = 0;
+
+        if (!image) {
+          throw new Error("Kuvan käsittely epäonnistui.");
+        }
+
+        // Lähetetään pienennetty kuva palvelimelle analysoitavaksi
+        const response = await fetch("/analyze", {
+          method: "POST",
+          headers: {
+            "Content-Type": "image/jpeg",
+          },
+          body: image,
+          signal: AbortSignal.timeout(50_000),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Analyysi epäonnistui.");
+        }
+
+        result.textContent = data.analysis;
+      } catch (error) {
+        result.textContent =
+          error.name === "TimeoutError"
+            ? "Analyysi kesti liian kauan. Kokeile myöhemmin uudelleen."
+            : error.message;
+      } finally {
+        bitmap?.close();
+        form.reset();
+        button.disabled = false;
+        photo.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

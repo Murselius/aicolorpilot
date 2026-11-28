@@ -4,6 +4,8 @@
 **Opintojakso:** Ohjelmistokehityksen teknologioita 
 **Päivämäärä:** 27.11.2026
 
+**Tämän readme -dokumentin jäsentelyn apuna on käytetty ChatGPT:tä.**
+
 ## 1. Tavoite ja rajaus
 
 Toteutin harjoitustyönä yksinkertaisen sovelluksen jossa käyttäjä valitsee html-sivulla omalta laitteeltaan kasvokuvan ja saa tekoälymallilta kolme vaateväriehdotusta lyhyine perusteluineen. Analyysi näytetään suomenkielisenä tekstinä.

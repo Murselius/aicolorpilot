@@ -71,7 +71,7 @@ Nämä ovat mallille annettuja ohjeita, eivät teknisiä takeita vastausten sis�
 
 Täsmällinen prompt:
               `Anna suomeksi lyhyt, suuntaa antava värianalyysi.
-              Ehdota kasvokuvan perusteella kolme vaateväriä.
+              Ehdota kasvokuvan perusteella kolme vaateväriä, niiden hex-koodit sulkeissa, sekä perustelut.
               Kerro, että valaistus ja kamera vaikuttavat arvioon.
               Kunnioita käyttäjän omia värimieltymyksiä.
               Älä päättele henkilöllisyyttä, etnisyyttä tai terveyttä.

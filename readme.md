@@ -160,8 +160,8 @@ Harjoittelin myös ympäristömuuttujien käyttöä, asynkronisia verkkopyyntöj
 
 Merkittävä havainto oli oman sovelluksen ja ulkoisen palvelun tietojenkäsittelyn ero: kuvan tallentamatta jättäminen omaan sovellukseen ei yksin ratkaise koko käsittelyketjun yksityisyyttä.
 
-- **Parhaiten ymmärtämäni osa:** [oma konkreettinen esimerkki]
-- **Haastavin kohta:** pyyntöjen lähettäminen ja vastaanottaminen google gemini -palvelun kanssa
+- **Parhaiten ymmärtämäni osa:** Google geminin käyttöönoton alkuvaiheet, kuten projektin luominen, api-avaimen luominen ja tuominen osaksi lähdekoodia.
+- **Haastavin kohta:** pyyntöjen lähettäminen ja vastaanottaminen google gemini -palvelun kanssa. Tähän meni kaikista eniten aikaa.
 - **Asia, jota minun pitää vielä harjoitella:** Olisin halunnut tuottaa käyttäjälle kuvan, aikani ei yksinkertaisesti riittänyt tämän toteutukseen.
 
 ## 9. Jatkokehitys

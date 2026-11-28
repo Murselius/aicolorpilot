@@ -6,6 +6,8 @@
 
 **Tämän readme -dokumentin jäsentelyn apuna on käytetty ChatGPT:tä.**
 
+**Esittelyvideo:** https://haagahelia-my.sharepoint.com/:v:/r/personal/bhu608_myy_haaga-helia_fi/_layouts/15/stream.aspx?id=%2Fpersonal%2Fbhu608_myy_haaga-helia_fi%2FDocuments%2FRecording-20261128_211005.webm&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&share=cQpcNWCjH_7yTJwTM4vIQO06EgUDqZVROkDASmGyK4ZWHFShQg
+
 ## 1. Tavoite ja rajaus
 
 Toteutin harjoitustyönä yksinkertaisen sovelluksen jossa käyttäjä valitsee html-sivulla omalta laitteeltaan kasvokuvan ja saa tekoälymallilta kolme vaateväriehdotusta lyhyine perusteluineen. Analyysi näytetään suomenkielisenä tekstinä.

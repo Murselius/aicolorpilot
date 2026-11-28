@@ -162,7 +162,13 @@ Testaus ei vielä osoita suositusten laatua tai toistettavuutta. Eri valaistuksi
 
 ### Kuvankaappaus
 
+Sovelluksen etusivu, jossa käyttäjä valitsee kuvan ja hyväksyy sen lähettämisen analysoitavaksi.
 
+![AI Color Pilotin etusivu](pics/etusivu.jpg)
+
+Tekoälyn palauttama tekstimuotoinen värianalyysi.
+
+![Värianalyysin tulos](pics/analyysin_tulos.jpg)
 
 ## 8. Oppimani asiat
 
